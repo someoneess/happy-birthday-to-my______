@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f8ff;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+        h1 {
+            font-size: 4rem;
+            color: #FF69B4;
+            margin: 0;
+        }
+        p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #555;
+        }
+        .message {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            color: #008B8B;
+        }
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 3rem;
+            }
+            p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🎉 Happy Birthday! 🎉</h1>
+        <p>Wishing you a day filled with love, joy, and celebration!</p>
+        <div class="message">May all your wishes come true!</div>
+    </div>
+
+    <!-- Include confetti library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.4.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        // Trigger confetti animation
+        function launchConfetti() {
+            const duration = 5 * 1000; // Duration of confetti in milliseconds
+            const animationEnd = Date.now() + duration;
+            
+            const interval = setInterval(() => {
+                confetti({
+                    particleCount: 10,
+                    angle: Math.random() * 360,
+                    spread: Math.random() * 60 + 20,
+                    origin: {
+                        x: Math.random(),
+                        y: Math.random()
+                    }
+                });
+                
+                if (Date.now() > animationEnd) {
+                    clearInterval(interval);
+                }
+            }, 100);
+        }
+
+        // Launch confetti on page load
+        window.onload = launchConfetti;
+    </script>
+
+</body>
+</html>
